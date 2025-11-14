@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Pasien - Apotek Sehat Sentosa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { margin-bottom: 10px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #eee;
+        }
+        tr:hover {
+            background: #fafafa;
+        }
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            border-radius: 4px;
+        }
+        .btn-edit { background: #2196F3; }
+        .btn-delete { background: #f44336; }
+        .btn-save { background: #4CAF50; margin-top: 10px; }
+        form {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Data Pasien</h1>
+
+<!-- ================= FORM ================= -->
+<form id="patient-form">
+    <h3 id="form-title">Tambah Pasien Baru</h3>
+
+    <input type="hidden" id="patient-id">
+
+    <label>Full Name</label>
+    <input type="text" id="full_name" required>
+
+    <label>Phone (format: 62-999-999-9999)</label>
+    <input type="text" id="phone" placeholder="62-812-3456-7890" required>
+
+    <label>Address</label>
+    <textarea id="address" required></textarea>
+
+    <button class="btn btn-save" type="submit">Simpan</button>
+</form>
+
+
+<!-- ================= TABLE ================= -->
+<table>
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody id="patient-table"></tbody>
+</table>
+
+
+<script>
+const API = "http://localhost:8080/api/patients";
+
+// ================= LOAD DATA =================
+async function loadPatients() {
+    const res = await fetch(API);
+    const data = await res.json();
+
+    const tbody = document.getElementById("patient-table");
+    tbody.innerHTML = "";
+
+    data.forEach(p => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${p.full_name}</td>
+            <td>${p.phone}</td>
+            <td>${p.address}</td>
+            <td>
+                <button class="btn btn-edit" onclick="editPatient(${p.id})">Ubah</button>
+                <button class="btn btn-delete" onclick="deletePatient(${p.id})">Hapus</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+loadPatients();
+
+
+// ================= SUBMIT FORM =================
+document.getElementById("patient-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const id = document.getElementById("patient-id").value;
+    const data = {
+        full_name: document.getElementById("full_name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value
+    };
+
+    if (!validatePhone(data.phone)) {
+        alert("Format nomor telepon tidak valid! Gunakan format: 62-999-999-9999");
+        return;
+    }
+
+    if (id) {
+        await fetch(`${API}/${id}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+    } else {
+        await fetch(API, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+    }
+
+    resetForm();
+    loadPatients();
+});
+
+
+// ================= EDIT =================
+async function editPatient(id) {
+    const res = await fetch(`${API}/${id}`);
+    const p = await res.json();
+
+    document.getElementById("patient-id").value = p.id;
+    document.getElementById("full_name").value = p.full_name;
+    document.getElementById("phone").value = p.phone;
+    document.getElementById("address").value = p.address;
+
+    document.getElementById("form-title").innerText = "Edit Data Pasien";
+}
+
+
+// ================= DELETE =================
+async function deletePatient(id) {
+    if (!confirm("Yakin ingin menghapus pasien ini?")) return;
+
+    await fetch(`${API}/${id}`, { method: "DELETE" });
+
+    loadPatients();
+}
+
+
+// ================= HELPERS =================
+function resetForm() {
+    document.getElementById("patient-id").value = "";
+    document.getElementById("full_name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("form-title").innerText = "Tambah Pasien Baru";
+}
+
+function validatePhone(phone) {
+    const regex = /^62-\d{3,4}-\d{3,4}-\d{3,4}$/;
+    return regex.test(phone);
+}
+</script>
+
+</body>
+</html>

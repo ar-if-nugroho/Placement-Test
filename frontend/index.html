@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apotek Sehat Sentosa - Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 50px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .menu-card {
+            width: 250px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .menu-card h2 {
+            margin-bottom: 15px;
+        }
+
+        .menu-card p {
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Dashboard Apotek Sehat Sentosa</h1>
+    <p>Silakan pilih menu berikut untuk melanjutkan</p>
+
+    <div class="menu-container">
+
+        <div class="menu-card" onclick="goTo('medicine.html')">
+            <h2>Kelola Obat</h2>
+            <p>Manajemen stok obat, harga, tanggal kedaluwarsa, dan status.</p>
+        </div>
+
+        <div class="menu-card" onclick="goTo('patient.html')">
+            <h2>Kelola Pasien</h2>
+            <p>Tambah, lihat, ubah, dan hapus data pasien.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function goTo(page) {
+            window.location.href = page;
+        }
+    </script>
+
+</body>
+</html>

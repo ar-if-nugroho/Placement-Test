@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Obat - Apotek Sehat Sentosa</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .low-stock { background: #ffb3b3; }     /* merah */
+        .near-expiry { background: #fff3b3; }   /* kuning */
+
+        form {
+            margin-top: 20px;
+            padding: 15px;
+            width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .btn-edit { background: #4CAF50; color: white; }
+        .btn-delete { background: #d9534f; color: white; }
+    </style>
+</head>
+
+<body>
+<h2>📦 Manajemen Data Obat</h2>
+
+<table id="medicineTable">
+    <thead>
+    <tr>
+        <th>Nama Obat</th>
+        <th>Unit</th>
+        <th>Harga</th>
+        <th>Stok</th>
+        <th>Min Stock</th>
+        <th>Expiry</th>
+        <th>Status</th>
+        <th>Aksi</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<h3 id="form-title">Tambah Obat Baru</h3>
+
+<form id="medicineForm">
+    <input type="hidden" id="id">
+
+    <label>Nama Obat</label>
+    <input type="text" id="name" required>
+
+    <label>Unit</label>
+    <input type="text" id="unit">
+
+    <label>Harga</label>
+    <input type="number" id="price" required>
+
+    <label>Stok</label>
+    <input type="number" id="stock" required>
+
+    <label>Min Stock</label>
+    <input type="number" id="min_stock" value="10" required>
+
+    <label>Expiry Date</label>
+    <input type="date" id="expiry_date" required>
+
+    <label>Status</label>
+    <select id="status">
+        <option value="ACTIVE">ACTIVE</option>
+        <option value="INACTIVE">INACTIVE</option>
+    </select>
+
+    <button type="submit" id="btn-submit">Simpan</button>
+</form>
+
+<script src="medicine.js"></script>
+
+</body>
+</html>
